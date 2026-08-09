@@ -133,3 +133,13 @@ K=4 MMAX=3 EPS=0.05 bash adaptive-vectors/scripts/eval_gpt2_gsm8k_optionb.sh
 See `AGENTS.md` for the agent briefing and `docs/pipeline.md` for the full Option C
 workflow, including the experiment-scaffolding and run-recording conventions that keep
 the experiment index consistent.
+
+## Credits
+
+Built for the NLP course at Universidad de San Andrés by:
+
+* [Naomi Couriel](https://github.com/naomicouriel)
+* [Ana Paula Tissera](https://github.com/anatissera)
+* [Franco Amato de Lusarreta](https://github.com/famatodlr)
+* [Juan Cruz Giner Pulero](https://github.com/ginerJuanUdesa)
+* [Valentino Arbelaiz Alberti](https://github.com/varbelaiz)
