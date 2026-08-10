@@ -38,11 +38,20 @@ that summarizes the whole project is below (click it for the
 
 ## Headline results
 
-- **Option C (PonderNet halting).** On a held-out validation split, adaptive halting
-  matches the fixed-K=6 baseline (40.80% greedy) while cutting average latent steps by
-  up to 32% (40.6% at 2.93 steps), and halting tracks instance difficulty strongly
-  (Spearman +0.675 between steps used and expression count). Full index with per-run
-  docs: [`docs/experiments.md`](docs/experiments.md).
+- **Option C (PonderNet halting).** Headline, on the never-touched **test** split
+  (n=1319, greedy): accuracy is flat across operating points (~39-40%), so the choice of
+  operating point is one of compute budget. The minimum-compute point is 39.9% at
+  **3.01 average latent steps - about half the fixed-K=6 baseline's 6 steps** - and
+  halting tracks instance difficulty strongly (Spearman +0.626 between steps used and
+  expression count). The checkpoint and halting threshold were selected on a separate
+  500-example validation split, never on test; see [`report/paper.pdf`](report/paper.pdf),
+  section 5, for the protocol and the comparison against the fixed-K reference.
+  Note that [`docs/experiments.md`](docs/experiments.md) reports the **validation** split
+  instead (same model, exp-08 Run C: 40.6% at 2.93 steps; Spearman +0.675 at exp-07), and
+  quotes step savings against the exp-07 adaptive frontier (4.34 steps at thr0.5) rather
+  than against fixed K=6 - which is why you will see "-32%" there and "~50%" here. The
+  two splits agree closely on steps (2.93 val vs 3.01 test); only the reference point
+  differs.
 - **Option A (upfront k* classifier).** The k sweeps confirm the premise: the optimal
   latent budget varies per instance and saturates below the maximum (accuracy 40.8% at
   k=1 to ~64% at k=5-6 on the full train sweep). Oracle labels are heavily imbalanced
